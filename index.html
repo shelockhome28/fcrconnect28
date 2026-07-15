@@ -8,15 +8,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600;700&family=Sarabun:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0E0E10;
-    --panel:#1A1B1E;
-    --panel-alt:#232427;
-    --ink:#F1EFE9;
-    --muted:#9C9A93;
-    --line:#34342F;
-    --gold:#C9A227;
-    --gold-bright:#E3C158;
-    --gold-dim:#8A711D;
+    --bg:#0A0A0D;
+    --panel:#1C1D22;
+    --panel-alt:#25262C;
+    --ink:#F5F3ED;
+    --muted:#9E9C97;
+    --line:#34343C;
+    --gold:#D4AC3D;
+    --gold-bright:#F3D375;
+    --gold-dim:#8F721F;
     --green:#3FCC7E;
     --green-bg:#0F3020;
     --red:#F0554E;
@@ -35,16 +35,22 @@
     --teal-bg:#0F3230;
     --amber:#E8B94B;
     --amber-bg:#3A2C0D;
-    --radius:10px;
-    --radius-lg:16px;
+    --radius:12px;
+    --radius-lg:20px;
+    --radius-xl:28px;
+    --glass:rgba(32,33,38,.6);
+    --glass-strong:rgba(32,33,38,.82);
+    --glass-border:rgba(255,255,255,.07);
     --gold-grad:linear-gradient(135deg, var(--gold-bright), var(--gold) 55%, var(--gold-dim));
-    --shadow-sm:0 2px 8px rgba(0,0,0,.25);
-    --shadow-md:0 8px 24px rgba(0,0,0,.35);
-    --shadow-lg:0 20px 50px rgba(0,0,0,.45);
-    --shadow-gold:0 0 0 1px rgba(201,162,39,.15), 0 8px 20px rgba(201,162,39,.08);
+    --shadow-sm:0 2px 10px rgba(0,0,0,.28);
+    --shadow-md:0 10px 28px rgba(0,0,0,.38), 0 2px 6px rgba(0,0,0,.22);
+    --shadow-lg:0 24px 60px rgba(0,0,0,.5), 0 4px 12px rgba(0,0,0,.3);
+    --shadow-gold:0 0 0 1px rgba(212,172,61,.18), 0 10px 26px rgba(212,172,61,.10);
     --ease:cubic-bezier(.22,1,.36,1);
     --dur:.45s;
   }
+  ::selection{background:rgba(212,172,61,.32); color:#fff;}
+  :focus-visible{outline:2px solid var(--gold); outline-offset:2px; border-radius:6px;}
   @keyframes fadeInUp{
     from{opacity:0; transform:translateY(10px);}
     to{opacity:1; transform:translateY(0);}
@@ -618,6 +624,9 @@
     box-shadow:var(--shadow-sm);
   }
   .panel h2{font-size:16px;margin:0 0 14px;color:var(--gold);}
+  /* จัดแผง OT และ ส่งรถ ให้อยู่แถวเดียวกัน แบ่งหน้าจอคนละครึ่ง (ยุบเป็นแนวตั้งอัตโนมัติบนจอแคบ) */
+  .panel-row{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:18px;align-items:stretch;}
+  .panel-row > .panel{flex:1 1 420px;min-width:320px;margin-bottom:0;}
   .panel-head{
     display:flex;
     align-items:center;
@@ -633,6 +642,15 @@
   #jobFormPanel.collapsed #jobFormBody{max-height:0;opacity:0;pointer-events:none;}
   #jobFormPanel.collapsed{padding-bottom:20px;}
   #btnToggleForm{white-space:nowrap;}
+  /* ซ่อน/แสดงแผงโอที และแผงส่งรถ แบบเดียวกับฟอร์มเพิ่มงาน — ยุบไว้เป็นค่าเริ่มต้น กดปุ่มเพื่อเปิดใช้งานเอง */
+  #otPanel #otBody{overflow:hidden;max-height:4000px;opacity:1;transition:max-height .25s ease,opacity .2s ease,margin-top .2s ease;}
+  #otPanel.collapsed #otBody{max-height:0;opacity:0;pointer-events:none;}
+  #otPanel.collapsed{padding-bottom:20px;}
+  #btnToggleOt{white-space:nowrap;}
+  #carPanel #carBody{overflow:hidden;max-height:4000px;opacity:1;transition:max-height .25s ease,opacity .2s ease,margin-top .2s ease;}
+  #carPanel.collapsed #carBody{max-height:0;opacity:0;pointer-events:none;}
+  #carPanel.collapsed{padding-bottom:20px;}
+  #btnToggleCar{white-space:nowrap;}
 
   /* ============ FORM ============ */
   .grid-form{
@@ -700,6 +718,13 @@
   .type-btn.active[data-value="เคสรับ"]{background:var(--green-bg);border-color:var(--green);color:var(--green);}
   .type-btn.active[data-value="เคสล็อค"]{background:var(--red-bg);border-color:var(--red);color:var(--red);}
 
+  .type-btn.active[data-value="ในเวลางาน"]{background:var(--blue-bg);border-color:var(--blue);color:var(--blue);}
+  .type-btn.active[data-value="นอกเวลางาน"]{background:var(--purple-bg);border-color:var(--purple);color:var(--purple);}
+
+  /* ป้ายสถานะ "ส่งสำเร็จ" ในตารางบันทึกส่งรถ */
+  .car-save-status{display:inline-flex;align-items:center;gap:6px;background:var(--green-bg);border:1px solid var(--green);color:var(--green);font-weight:600;font-size:12.5px;padding:7px 12px;border-radius:8px;}
+  .car-save-status.hidden{display:none;}
+
   /* FCR case-mark toggle buttons (รับสำเร็จ / ล็อคสำเร็จ) — เลือกได้ทีละอย่าง จึงออกแบบเป็นปุ่มคู่แบบ segmented */
   .mark-toggle{
     display:inline-flex;
@@ -750,6 +775,56 @@
   .case-mark-toggle:active{transform:translateY(0) scale(.98);}
   button.type-tag.case-mark-toggle:hover{box-shadow:0 0 0 2px var(--accent,var(--gold)) inset;}
   button.mark-badge.case-mark-toggle:hover{box-shadow:0 2px 8px rgba(0,0,0,.25);}
+
+  /* ปุ่ม "คอนเฟิร์ม" (พล / จอน) — ใช้กับ รับสำเร็จ, ล็อคสำเร็จ, ส่งรถ, โอที
+     กดได้พร้อมกันทั้งสองชื่อ (ไม่ใช่ segmented แบบเลือกได้ทีละอย่าง) เพื่อบอกว่าใครเป็นคนทำ หรือทำร่วมกัน */
+  .confirm-group{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    flex-wrap:wrap;
+    margin-top:5px;
+  }
+  .confirm-group-label{
+    font-size:10px;
+    color:var(--muted);
+    font-weight:600;
+    margin-right:1px;
+  }
+  .confirm-btn{
+    font-family:'Sarabun',sans-serif;
+    font-weight:700;
+    font-size:11px;
+    line-height:1;
+    padding:5px 11px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--panel-alt);
+    color:var(--muted);
+    cursor:pointer;
+    white-space:nowrap;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    transition:border-color .16s var(--ease), transform .12s var(--ease), background .16s var(--ease), color .16s var(--ease), box-shadow .12s var(--ease);
+  }
+  .confirm-btn:hover{border-color:var(--gold); transform:translateY(-1px);}
+  .confirm-btn:active{transform:translateY(0) scale(.97);}
+  .confirm-btn.active{
+    background:var(--teal-bg);
+    border-color:var(--teal);
+    color:var(--teal);
+    box-shadow:0 0 0 1px var(--teal) inset;
+    animation:popIn .22s var(--ease) both;
+  }
+  .confirm-btn.active[data-person="จอน"]{
+    background:var(--blue-bg);
+    border-color:var(--blue);
+    color:var(--blue);
+    box-shadow:0 0 0 1px var(--blue) inset;
+  }
+  .confirm-btn .confirm-check{display:none;}
+  .confirm-btn.active .confirm-check{display:inline;}
 
   /* Monthly summary banner */
   .monthly-banner{
@@ -880,11 +955,12 @@
   .type-card.active{border-color:var(--accent,var(--gold));background:var(--accent-bg-strong,var(--accent-bg,#241F0F)); box-shadow:var(--shadow-gold);}
   .type-card .type-card-badge{float:right;font-size:11px;color:var(--muted);font-family:'Kanit',sans-serif;}
   .type-card .type-card-name{display:flex;align-items:center;gap:8px;font-family:'Kanit',sans-serif;font-weight:600;font-size:15px;margin-bottom:9px;}
-  .type-card .type-card-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;font-size:14px;background:var(--accent,var(--panel));color:#12100A;flex:none;}
+  .type-card .type-card-icon{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;font-size:14px;background:var(--accent,var(--panel));color:#12100A;flex:none;overflow:hidden;}
+  .type-card .type-card-icon img{width:100%;height:100%;object-fit:contain;border-radius:6px;background:#fff;padding:2px;box-sizing:border-box;}
   .type-card .prov-nums{display:flex;gap:10px;margin-bottom:9px;}
-  .type-card.tc-sp{--accent:var(--blue);--accent-bg:#0E2440;--accent-bg-strong:#123058;--accent-border:#1F4C78;}
-  .type-card.tc-smp{--accent:var(--purple);--accent-bg:#241a3f;--accent-bg-strong:#2f2152;--accent-border:#4a3878;}
-  .type-card.tc-smpre{--accent:var(--pink);--accent-bg:#391f2f;--accent-bg-strong:#4a253c;--accent-border:#6e3552;}
+  .type-card.tc-sp{--accent:var(--blue);--accent-bg:#1A4A80;--accent-bg-strong:#1F5A9A;--accent-border:#2F6FAE;}
+  .type-card.tc-smp{--accent:var(--purple);--accent-bg:#40296E;--accent-bg-strong:#4E3288;--accent-border:#6449A0;}
+  .type-card.tc-smpre{--accent:var(--pink);--accent-bg:#5C2C4C;--accent-bg-strong:#71365E;--accent-border:#8A4E74;}
   .type-card.tc-none{--accent:var(--muted);--accent-bg:var(--panel-alt);--accent-bg-strong:#2a2a2a;--accent-border:var(--line);}
 
   .photo-drop.dragover{border-color:var(--gold);background:#241F0F;}
@@ -963,7 +1039,8 @@
     white-space:nowrap;vertical-align:middle;cursor:help;
   }
   tbody tr.row-duplicate td:first-child{border-left:3px solid var(--red);}
-  .fcr-job-card.is-duplicate-card{border-color:var(--red);}
+  .fcr-job-card.is-duplicate-card{border-color:var(--red) !important;}
+  .fcr-job-card.is-duplicate-card::before{background:var(--red) !important;}
   .detail-dup-box{
     background:rgba(240,85,78,0.10);border:1px solid var(--red);border-radius:10px;
     padding:10px 14px;margin-bottom:12px;font-size:13px;color:var(--red);
@@ -1090,6 +1167,15 @@
     background:var(--panel-alt);padding:14px 14px 12px;cursor:pointer;transition:.15s;
   }
   .fcr-job-card:hover{border-color:var(--gold); transform:translateY(-2px); box-shadow:var(--shadow-md);}
+  .fcr-job-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:12px 0 0 12px;background:transparent;}
+  .fcr-job-card.tc-sp{border-color:var(--blue);background:linear-gradient(165deg, var(--blue-bg) 0%, var(--panel-alt) 68%);}
+  .fcr-job-card.tc-sp::before{background:var(--blue);}
+  .fcr-job-card.tc-smp{border-color:var(--purple);background:linear-gradient(165deg, var(--purple-bg) 0%, var(--panel-alt) 68%);}
+  .fcr-job-card.tc-smp::before{background:var(--purple);}
+  .fcr-job-card.tc-smpre{border-color:var(--pink);background:linear-gradient(165deg, var(--pink-bg) 0%, var(--panel-alt) 68%);}
+  .fcr-job-card.tc-smpre::before{background:var(--pink);}
+  .fcr-job-card.tc-none{border-color:var(--line);}
+  .fcr-job-card.tc-none::before{background:var(--muted);opacity:.5;}
   .fcr-job-card-date{font-size:11.5px;color:var(--gold);font-weight:600;margin-bottom:4px;}
   .fcr-job-card-contract{font-family:'Kanit',sans-serif;font-weight:600;font-size:14.5px;margin-bottom:3px;}
   .fcr-job-card-customer{font-size:12.5px;margin-bottom:3px;}
@@ -1593,6 +1679,146 @@
     tbody tr.row-not_found td{border:none;}
     tbody tr.row-incoming-received{border:2px solid var(--gold);}
   }
+
+  /* ======================================================================
+     MODERN UI REFRESH — visual-only layer (glass surfaces, softer depth,
+     larger radii, refined motion). Structure / logic untouched.
+     ====================================================================== */
+  html{-webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;}
+  body{
+    background:
+      radial-gradient(ellipse 1000px 560px at 8% -12%, rgba(212,172,61,0.09), transparent 60%),
+      radial-gradient(ellipse 800px 560px at 104% -4%, rgba(95,180,236,0.06), transparent 55%),
+      radial-gradient(ellipse 900px 620px at 50% 112%, rgba(63,166,107,0.06), transparent 60%),
+      var(--bg);
+  }
+  h1,h2,h3,.display{letter-spacing:.15px;}
+  .panel h2{letter-spacing:.2px;}
+
+  /* -- surfaces: glassy cards with soft rim light -- */
+  .panel, .stat, .mark-summary-card, .prov-card, .fcr-job-card, .type-card,
+  .fcr-add-item, .fcr-empty-mini, .login-card, .notif-dropdown{
+    border-radius:var(--radius-lg);
+  }
+  .panel{
+    background:linear-gradient(165deg, rgba(255,255,255,.035), rgba(255,255,255,0) 45%), var(--glass);
+    backdrop-filter:blur(16px) saturate(1.15);
+    -webkit-backdrop-filter:blur(16px) saturate(1.15);
+    border:1px solid var(--glass-border);
+    box-shadow:var(--shadow-sm), inset 0 1px 0 rgba(255,255,255,.03);
+    transition:box-shadow .25s var(--ease), border-color .25s var(--ease);
+  }
+  .panel:hover{box-shadow:var(--shadow-md);}
+  .panel h2{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--gold-grad); -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+
+  .stat, .mark-summary-card{
+    background:linear-gradient(165deg, rgba(255,255,255,.04), rgba(255,255,255,0) 50%), var(--glass);
+    backdrop-filter:blur(14px) saturate(1.1);
+    -webkit-backdrop-filter:blur(14px) saturate(1.1);
+    border:1px solid var(--glass-border);
+    border-radius:var(--radius-lg);
+  }
+  .stat:hover{transform:translateY(-4px); box-shadow:var(--shadow-md), 0 0 0 1px rgba(255,255,255,.05) inset;}
+  .stat .icon{border-radius:14px;}
+
+  .prov-card, .fcr-job-card, .type-card{
+    background:linear-gradient(165deg, rgba(255,255,255,.03), rgba(255,255,255,0) 55%), var(--panel-alt);
+    border-radius:16px;
+  }
+  .prov-card:hover, .fcr-job-card:hover, .type-card:hover{transform:translateY(-3px);}
+
+  /* -- topbar: sticky glass header -- */
+  .topbar{
+    position:sticky; top:0; z-index:80;
+    margin:0 -20px 22px; padding:14px 20px;
+    background:linear-gradient(180deg, rgba(10,10,13,.86), rgba(10,10,13,.55));
+    backdrop-filter:blur(14px) saturate(1.2);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1px solid var(--glass-border);
+  }
+  .brandmark{font-size:24px;}
+
+  .sync-pill, .user-chip, .dash-pill, .clock-pill{
+    border-radius:999px;
+    background:var(--glass);
+    backdrop-filter:blur(10px);
+    -webkit-backdrop-filter:blur(10px);
+    border-color:var(--glass-border);
+  }
+  .sync-pill:hover, .user-chip:hover{transform:translateY(-1px);}
+
+  /* -- buttons: softer radii, gentle sheen, springier feel -- */
+  button{border-radius:11px;}
+  .btn-primary, .btn-danger-solid{border-radius:11px; letter-spacing:.15px;}
+  .btn-primary{
+    position:relative; overflow:hidden;
+    box-shadow:var(--shadow-sm), 0 0 0 1px rgba(255,255,255,.06) inset;
+  }
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:var(--shadow-md), 0 0 0 1px rgba(255,255,255,.08) inset;}
+  .btn-primary:active{transform:translateY(0) scale(.98);}
+  .btn-ghost{border-radius:11px;}
+  .btn-ghost:hover{transform:translateY(-1px);}
+  .icon-btn{border-radius:10px;}
+  .icon-btn:hover{box-shadow:var(--shadow-sm);}
+
+  .type-btn{border-radius:999px;}
+  .mark-toggle, .markbtn, .mark-badge, .type-tag, .stamp, .filter-chip,
+  .fcr-hidden-toggle, .attach-summary-btn, .car-save-status{border-radius:999px;}
+
+  /* -- inputs: airier, glowier focus -- */
+  .field input, .field select, .field textarea,
+  .toolbar input, .toolbar select,
+  .maplink-add-row input, .login-form input{
+    border-radius:10px;
+    background:rgba(255,255,255,.03);
+    border-color:var(--line);
+    transition:border-color .18s var(--ease), box-shadow .18s var(--ease), background .18s var(--ease);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus,
+  .toolbar input:focus, .toolbar select:focus,
+  .login-form input:focus{
+    background:rgba(212,172,61,.05);
+    box-shadow:0 0 0 4px rgba(212,172,61,.14);
+  }
+
+  /* -- table: airy rows, rounded frame -- */
+  .table-wrap{border-radius:16px; border-color:var(--glass-border);}
+  thead th{
+    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0));
+    backdrop-filter:blur(6px);
+    position:sticky; top:0; z-index:5;
+  }
+  tbody tr.clickableRow:hover{filter:brightness(1.08);}
+  tbody td{padding:9px 10px;}
+
+  /* -- modals: deeper glass, softer entrance -- */
+  .modal-overlay{backdrop-filter:blur(5px);}
+  .modal-card{
+    border-radius:var(--radius-xl);
+    box-shadow:var(--shadow-lg), 0 2px 0 rgba(255,255,255,.03) inset, var(--shadow-gold);
+  }
+  .detail-grid .d-item{border-radius:14px;}
+  .modal-close:hover{background:rgba(212,172,61,.12);}
+
+  .login-card{
+    border-radius:var(--radius-xl);
+    background:linear-gradient(180deg, rgba(37,38,44,.88), rgba(28,29,34,.92));
+    backdrop-filter:blur(18px) saturate(1.2);
+    -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  }
+  .login-submit{border-radius:11px;}
+  .login-tabs{border-radius:12px;}
+
+  /* -- scrollbar refinement -- */
+  ::-webkit-scrollbar-thumb{border-radius:999px; background:var(--glass-border);}
+  ::-webkit-scrollbar-thumb:hover{background:var(--gold-dim);}
+
+  @media (max-width:800px){
+    .topbar{margin:0 -14px 16px; padding:12px 14px;}
+  }
 </style>
 <!-- Firebase SDK (compat build ใช้ได้กับ script ธรรมดา ไม่ต้องใช้ module/bundler) -->
 <script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
@@ -1688,7 +1914,9 @@
     <div class="backup-actions">
       <button class="icon-btn" id="btnToggleStaffPw" title="แสดง/ซ่อนเมนูจัดการรหัสผ่าน (Sup FCR เท่านั้น)" style="display:none;">🔑 จัดการรหัสผ่าน</button>
       <span class="backup-sep" id="staffPwSep" style="display:none;"></span>
-      <button class="icon-btn" id="btnMonthlySummary" title="ดูตัวอย่างและพิมพ์สรุปเคสรับสำเร็จ/ล็อคสำเร็จ + โอทีของเดือนก่อนเป็น PDF (FCR เห็นเฉพาะจำนวน · Sup FCR เห็นยอดเงินด้วย)" style="display:none;">📄 สรุปเคส/โอทีเดือนก่อน (PDF)</button>
+      <button class="icon-btn" id="btnMonthlySummary" title="ดูตัวอย่างและพิมพ์สรุปเคสรับสำเร็จ/ล็อคสำเร็จ + โอทีของเดือนก่อนเป็น PDF แบบรวมทุกคน (FCR เห็นเฉพาะจำนวน · Sup FCR เห็นยอดเงินด้วย)" style="display:none;">📄 สรุปรวมทั้งหมด (PDF)</button>
+      <button class="icon-btn" id="btnMonthlySummaryPol" title="ดูตัวอย่างและพิมพ์สรุปเดือนก่อนเป็น PDF เฉพาะรายการที่ &quot;พล&quot; กดคอนเฟิร์มไว้" style="display:none;">📄 สรุปของพล (PDF)</button>
+      <button class="icon-btn" id="btnMonthlySummaryJon" title="ดูตัวอย่างและพิมพ์สรุปเดือนก่อนเป็น PDF เฉพาะรายการที่ &quot;จอน&quot; กดคอนเฟิร์มไว้" style="display:none;">📄 สรุปของจอน (PDF)</button>
       <span class="backup-sep" id="monthlySummarySep" style="display:none;"></span>
       <button class="icon-btn" id="btnAutoSave" title="เลือกไฟล์ให้บันทึกทับอัตโนมัติทุกครั้งที่มีการเปลี่ยนแปลง">💾 <span id="autoSaveLabel">เชื่อมไฟล์บันทึกอัตโนมัติ</span></button>
       <button class="icon-btn" id="btnAutoSaveOff" title="ยกเลิกการเชื่อมไฟล์อัตโนมัติ" style="display:none;">✕ ยกเลิกการเชื่อม</button>
@@ -1779,11 +2007,14 @@
     </div>
   </div>
 
-  <div class="panel hidden" id="otPanel">
+  <div class="panel-row" id="otCarRow">
+  <div class="panel hidden collapsed" id="otPanel">
     <div class="panel-head">
       <h2>🕒 บันทึกชั่วโมงโอที (OT)</h2>
       <span class="hint">อัตราโอทีชั่วโมงละ 68.75 บาท · ยอดนี้จะแนบไปพร้อม PDF สรุปเคสประจำเดือนอัตโนมัติ</span>
+      <button type="button" class="icon-btn" id="btnToggleOt">▸ เปิดบันทึกโอที</button>
     </div>
+    <div id="otBody">
     <div class="ot-form-row" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px;">
       <div class="field" style="min-width:150px;">
         <label>เดือนที่ดู/บันทึก</label>
@@ -1806,6 +2037,7 @@
             <th>วันที่</th>
             <th>ชั่วโมงโอที</th>
             <th>ยอดเงิน (บาท)</th>
+            <th>คอนเฟิร์ม</th>
             <th style="width:70px;">จัดการ</th>
           </tr>
         </thead>
@@ -1815,10 +2047,86 @@
             <td colspan="2" style="text-align:right;font-weight:700;color:var(--gold);">รวมยอดเงินโอทีของเดือนนี้</td>
             <td id="otMonthTotal" style="font-weight:700;color:var(--gold);">0.00</td>
             <td></td>
+            <td></td>
           </tr>
         </tfoot>
       </table>
     </div>
+    </div>
+  </div>
+
+  <div class="panel hidden collapsed" id="carPanel">
+    <div class="panel-head">
+      <h2>🚚 บันทึกส่งรถ</h2>
+      <span class="hint">ในเวลางาน 50 บาท/ครั้ง · นอกเวลางาน 100 บาท/ครั้ง · เมื่อกดบันทึกระบบจะขึ้นสถานะ "ส่งสำเร็จ" ให้อัตโนมัติและแนบไปพร้อม PDF สรุปเคสประจำเดือน</span>
+      <button type="button" class="icon-btn" id="btnToggleCar">▸ เปิดบันทึกส่งรถ</button>
+    </div>
+    <div id="carBody">
+    <div class="ot-form-row" style="display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px;">
+      <div class="field" style="min-width:150px;">
+        <label>เดือนที่ดู/บันทึก</label>
+        <input type="month" id="carMonthSelect">
+      </div>
+      <div class="field" style="min-width:150px;">
+        <label>วันที่ส่งรถ</label>
+        <input type="date" id="carDate">
+      </div>
+      <div class="field" style="min-width:170px;">
+        <label>เลขที่สัญญา<span class="req-star">*</span></label>
+        <input type="text" id="fCarContract" placeholder="เช่น CT-2026-001">
+      </div>
+      <div class="field" style="min-width:170px;">
+        <label>ชื่อลูกค้า<span class="req-star">*</span></label>
+        <input type="text" id="fCarCustomer" placeholder="ชื่อ-นามสกุล / บริษัท">
+      </div>
+      <div class="field">
+        <label>ประเภทงาน<span class="req-star">*</span></label>
+        <div class="type-selector" id="carJobTypeSelector">
+          <button type="button" class="type-btn" data-value="S post">S post</button>
+          <button type="button" class="type-btn" data-value="Summit post">Summit post</button>
+          <button type="button" class="type-btn" data-value="Summit pre">Summit pre</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>ช่วงเวลาที่ส่งรถ<span class="req-star">*</span></label>
+        <div class="type-selector" id="carTimeSelector">
+          <button type="button" class="type-btn" data-value="ในเวลางาน">ในเวลางาน (50 บาท)</button>
+          <button type="button" class="type-btn" data-value="นอกเวลางาน">นอกเวลางาน (100 บาท)</button>
+        </div>
+      </div>
+      <button type="button" class="btn-primary" id="btnAddCar">➕ บันทึกส่งรถ</button>
+      <button type="button" class="icon-btn" id="btnCarMockPdf" title="เปิดตัวอย่างรูปแบบ PDF สรุปการส่งรถโดยใช้ข้อมูลจำลอง">📄 ตัวอย่าง PDF (ข้อมูลตัวอย่าง)</button>
+      <span class="car-save-status hidden" id="carSaveStatus">✅ บันทึกสำเร็จ — สถานะ: ส่งสำเร็จ</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>วันที่/เวลาบันทึก</th>
+            <th>เลขที่สัญญา</th>
+            <th>ชื่อลูกค้า</th>
+            <th>ประเภทงาน</th>
+            <th>ช่วงเวลา</th>
+            <th>สถานะ</th>
+            <th>ค่าตอบแทน (บาท)</th>
+            <th>คอนเฟิร์ม</th>
+            <th style="width:70px;">จัดการ</th>
+          </tr>
+        </thead>
+        <tbody id="carTableBody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="5" style="text-align:right;font-weight:700;color:var(--gold);">รวมรายการส่งรถของเดือนนี้ (<span id="carMonthCount">0</span> ครั้ง)</td>
+            <td></td>
+            <td id="carMonthTotal" style="font-weight:700;color:var(--gold);">0.00</td>
+            <td></td>
+            <td></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    </div>
+  </div>
   </div>
 
   <div class="panel" id="provincePanel">
@@ -2195,6 +2503,72 @@ const ICON_RECEIVED_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.
 const ICON_LOCKED_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="11" width="15" height="9.5" rx="2.2"/><path d="M7.5 11V7.5a4.5 4.5 0 0 1 9 0V11"/><circle cx="12" cy="15.3" r="1.4" fill="currentColor" stroke="none"/></svg>';
 function markIconHtml(type){ return type === 'received' ? ICON_RECEIVED_SVG : ICON_LOCKED_SVG; }
 
+/* ============ ปุ่ม "คอนเฟิร์ม" (พล / จอน) ============
+   ใช้ร่วมกันในเคสรับสำเร็จ, ล็อคสำเร็จ, บันทึกส่งรถ และบันทึกโอที
+   กดได้ทั้งคู่พร้อมกัน (ไม่ใช่เลือกได้ทีละคน) เพื่อระบุว่าใครเป็นคนทำงานนั้น หรือทำร่วมกันทั้งสองคน */
+const CONFIRM_PEOPLE = ['พล', 'จอน'];
+function renderConfirmButtons(recordType, id, confirmedBy){
+  const list = Array.isArray(confirmedBy) ? confirmedBy : [];
+  const btns = CONFIRM_PEOPLE.map(person => {
+    const isActive = list.includes(person);
+    return `<button type="button" class="confirm-btn${isActive ? ' active' : ''}" data-confirm-type="${escapeAttr(recordType)}" data-confirm-id="${escapeAttr(String(id))}" data-person="${escapeAttr(person)}" title="กดเพื่อคอนเฟิร์มว่า ${escapeAttr(person)} เป็นคนทำรายการนี้ (กดได้ทั้งสองคนพร้อมกัน)"><span class="confirm-check">✓</span>${escapeHtml(person)}</button>`;
+  }).join('');
+  return `<div class="confirm-group"><span class="confirm-group-label">คอนเฟิร์ม:</span>${btns}</div>`;
+}
+/* หา record ตาม type แล้วสลับสถานะคอนเฟิร์มของ person นั้น (toggle เข้า/ออกจาก confirmedBy) */
+async function toggleConfirmPerson(recordType, id, person){
+  if (recordType === 'received' || recordType === 'locked'){
+    const job = jobs.find(j => String(j.id) === String(id));
+    if (!job) return;
+    const key = recordType === 'received' ? 'caseReceivedMark' : 'caseLockedMark';
+    if (!job[key] || typeof job[key] !== 'object') return;
+    if (!Array.isArray(job[key].confirmedBy)) job[key].confirmedBy = [];
+    const arr = job[key].confirmedBy;
+    const idx = arr.indexOf(person);
+    if (idx === -1) arr.push(person); else arr.splice(idx, 1);
+    await saveJobs();
+  } else if (recordType === 'ot'){
+    const entry = otEntries.find(o => String(o.id) === String(id));
+    if (!entry) return;
+    if (!Array.isArray(entry.confirmedBy)) entry.confirmedBy = [];
+    const arr = entry.confirmedBy;
+    const idx = arr.indexOf(person);
+    if (idx === -1) arr.push(person); else arr.splice(idx, 1);
+    await saveOtEntries(otCurrentMonth);
+    renderOtTable();
+  } else if (recordType === 'car'){
+    const entry = carEntries.find(c => String(c.id) === String(id));
+    if (!entry) return;
+    if (!Array.isArray(entry.confirmedBy)) entry.confirmedBy = [];
+    const arr = entry.confirmedBy;
+    const idx = arr.indexOf(person);
+    if (idx === -1) arr.push(person); else arr.splice(idx, 1);
+    await saveCarEntries(carCurrentMonth);
+    renderCarTable();
+  }
+}
+/* คลิกปุ่มคอนเฟิร์มที่ไหนในหน้าเว็บก็ได้ (event delegation) — ครอบคลุมทุกจุดที่เรียก renderConfirmButtons() */
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('.confirm-btn');
+  if (!btn) return;
+  e.stopPropagation();
+  e.preventDefault();
+  const recordType = btn.dataset.confirmType;
+  const id = btn.dataset.confirmId;
+  const person = btn.dataset.person;
+  toggleConfirmPerson(recordType, id, person).then(() => {
+    // รีเฟรชมุมมองที่เกี่ยวข้อง ถ้ากำลังเปิดอยู่ ให้ข้อมูลตรงกันทุกจุด
+    if (recordType === 'received' || recordType === 'locked'){
+      render();
+      updateMarkSummaryCard();
+      const summaryOverlay = document.getElementById('markSummaryOverlay');
+      if (summaryOverlay && !summaryOverlay.classList.contains('hidden')) openMarkSummary();
+      const detailOverlay = document.getElementById('detailOverlay');
+      if (detailOverlay && !detailOverlay.classList.contains('hidden') && currentDetailId) openJobDetail(currentDetailId);
+    }
+  });
+});
+
 /* ประเภทเคสของงาน ผูกกับชนิดการทำเครื่องหมายสำเร็จโดยอัตโนมัติ
    เคสรับ -> ทำเครื่องหมาย "รับสำเร็จ", เคสล็อค -> ทำเครื่องหมาย "ล็อคสำเร็จ" */
 function caseMarkInfo(job){
@@ -2215,8 +2589,9 @@ function renderCaseTag(job, clickable){
   if (info.done){
     const label = info.markType === 'received' ? 'รับสำเร็จ' : 'ล็อคสำเร็จ';
     const icon = markIconHtml(info.markType);
+    const confirmHtml = clickable ? renderConfirmButtons(info.markType, job.id, job[info.markKey] && job[info.markKey].confirmedBy) : '';
     if (clickable){
-      return `<button type="button" class="mark-badge ${info.markType} case-mark-toggle" data-id="${job.id}" data-mark="${info.markType}" title="คลิกเพื่อยกเลิกการทำเครื่องหมาย"><span class="mark-badge-icon">${icon}</span>${label}</button>`;
+      return `<button type="button" class="mark-badge ${info.markType} case-mark-toggle" data-id="${job.id}" data-mark="${info.markType}" title="คลิกเพื่อยกเลิกการทำเครื่องหมาย"><span class="mark-badge-icon">${icon}</span>${label}</button>${confirmHtml}`;
     }
     return `<span class="mark-badge ${info.markType}"><span class="mark-badge-icon">${icon}</span>${label}</span>`;
   }
@@ -2510,8 +2885,10 @@ function normalizeJob(j){
     j.mapLinks = j.mapLink ? [j.mapLink] : [];
   }
   if (!j.duplicateInfo || typeof j.duplicateInfo !== 'object') j.duplicateInfo = null;
-  if (!j.caseReceivedMark || typeof j.caseReceivedMark !== 'object') j.caseReceivedMark = { done: false, at: null, by: null };
-  if (!j.caseLockedMark || typeof j.caseLockedMark !== 'object') j.caseLockedMark = { done: false, at: null, by: null };
+  if (!j.caseReceivedMark || typeof j.caseReceivedMark !== 'object') j.caseReceivedMark = { done: false, at: null, by: null, confirmedBy: [] };
+  if (!j.caseLockedMark || typeof j.caseLockedMark !== 'object') j.caseLockedMark = { done: false, at: null, by: null, confirmedBy: [] };
+  if (!Array.isArray(j.caseReceivedMark.confirmedBy)) j.caseReceivedMark.confirmedBy = [];
+  if (!Array.isArray(j.caseLockedMark.confirmedBy)) j.caseLockedMark.confirmedBy = [];
   // pinnedFcr / pinnedSup = ถูกเพิ่มเข้า "การ์ดจัดงานวิ่ง" แล้วหรือยัง แยกกันคนละชุดระหว่าง FCR กับ Sup FCR
   // (เผื่อแต่ละคนต้องไปคนละที่ วางแผนวิ่งงานคนละแบบ ไม่ปนกัน — จะออกจากการ์ดอัตโนมัติทันทีที่สถานะถูกปรับ)
   if (typeof j.pinned === 'boolean' && typeof j.pinnedFcr !== 'boolean' && typeof j.pinnedSup !== 'boolean'){
@@ -2593,14 +2970,20 @@ function collectMonthlyMarks(monthKey){
   const rows = [];
   jobs.forEach(j => {
     if (j.caseReceivedMark && j.caseReceivedMark.done && getMonthKey(j.caseReceivedMark.at) === monthKey){
-      rows.push({ date: j.caseReceivedMark.at, contract: j.contract, customer: j.customer, jobType: j.jobType, status: 'รับสำเร็จ' });
+      rows.push({ date: j.caseReceivedMark.at, contract: j.contract, customer: j.customer, jobType: j.jobType, status: 'รับสำเร็จ', confirmedBy: j.caseReceivedMark.confirmedBy });
     }
     if (j.caseLockedMark && j.caseLockedMark.done && getMonthKey(j.caseLockedMark.at) === monthKey){
-      rows.push({ date: j.caseLockedMark.at, contract: j.contract, customer: j.customer, jobType: j.jobType, status: 'ล็อคสำเร็จ' });
+      rows.push({ date: j.caseLockedMark.at, contract: j.contract, customer: j.customer, jobType: j.jobType, status: 'ล็อคสำเร็จ', confirmedBy: j.caseLockedMark.confirmedBy });
     }
   });
   rows.sort((a,b) => (a.date||'').localeCompare(b.date||''));
   return rows;
+}
+/* กรองรายการ (เคส/โอที/ส่งรถ) เฉพาะที่คนคนนั้นกดคอนเฟิร์มไว้ — ใช้แยกสรุป PDF ของ พล / จอน
+   person = null หรือ '' -> ไม่กรอง (รวมทั้งหมดทุกคน) */
+function filterByConfirmedPerson(list, person){
+  if (!person) return list;
+  return (list || []).filter(item => Array.isArray(item.confirmedBy) && item.confirmedBy.includes(person));
 }
 
 /* ============ COMBINED "รับสำเร็จ / ล็อคสำเร็จ" SUMMARY CARD ============ */
@@ -2608,10 +2991,10 @@ function collectAllMarks(){
   const rows = [];
   jobs.forEach(j => {
     if (j.caseReceivedMark && j.caseReceivedMark.done){
-      rows.push({ id: j.id, date: j.caseReceivedMark.at, by: j.caseReceivedMark.by, contract: j.contract, customer: j.customer, jobType: j.jobType, province: j.province, status: 'received', statusLabel: 'รับสำเร็จ' });
+      rows.push({ id: j.id, date: j.caseReceivedMark.at, by: j.caseReceivedMark.by, confirmedBy: j.caseReceivedMark.confirmedBy, contract: j.contract, customer: j.customer, jobType: j.jobType, province: j.province, status: 'received', statusLabel: 'รับสำเร็จ' });
     }
     if (j.caseLockedMark && j.caseLockedMark.done){
-      rows.push({ id: j.id, date: j.caseLockedMark.at, by: j.caseLockedMark.by, contract: j.contract, customer: j.customer, jobType: j.jobType, province: j.province, status: 'locked', statusLabel: 'ล็อคสำเร็จ' });
+      rows.push({ id: j.id, date: j.caseLockedMark.at, by: j.caseLockedMark.by, confirmedBy: j.caseLockedMark.confirmedBy, contract: j.contract, customer: j.customer, jobType: j.jobType, province: j.province, status: 'locked', statusLabel: 'ล็อคสำเร็จ' });
     }
   });
   rows.sort((a,b) => (b.date||'').localeCompare(a.date||''));
@@ -2643,12 +3026,14 @@ function openMarkSummary(){
         <div class="mlr-body">
           <div class="mlr-title">${escapeHtml(r.contract || 'ไม่มีเลขที่สัญญา')} · ${customerVisual(r.customer).icon} ${escapeHtml(r.customer || 'ไม่ระบุลูกค้า')}</div>
           <div class="mlr-sub">${escapeHtml(r.province || 'ไม่ระบุจังหวัด')} · โดย ${escapeHtml(r.by || '-')} · ${fmtDateTime(r.date)}</div>
+          ${renderConfirmButtons(r.status, r.id, r.confirmedBy)}
         </div>
         <span class="mlr-chev">›</span>
       </div>
     `).join('');
     listEl.querySelectorAll('.mark-list-row').forEach(row => {
-      row.addEventListener('click', () => {
+      row.addEventListener('click', (e) => {
+        if (e.target.closest('.confirm-btn')) return;
         const id = row.dataset.id;
         closeMarkSummary();
         openJobDetail(id);
@@ -2692,6 +3077,21 @@ async function loadOtEntries(monthKey){
 async function saveOtEntries(monthKey){
   try{ await window.storage.set(otStorageKey(monthKey), JSON.stringify(otEntries), true); }catch(e){ /* non-fatal */ }
 }
+/* เคสที่ลงงาน OT และ ส่งรถ — ถ้าเป็น FCR ต้องใส่รหัส 190326 ก่อนลบได้ (Sup ลบได้ปกติไม่ต้องใส่รหัส) */
+const DELETE_OT_CAR_PASSWORD = '190326';
+function confirmDeleteOtCar(label){
+  const isSup = !!(currentUser && currentUser.role === 'sup');
+  if (isSup){
+    return confirm(`ต้องการลบ${label}นี้หรือไม่?`);
+  }
+  const pw = prompt(`เฉพาะ FCR ต้องใส่รหัสยืนยันก่อนลบ${label} กรุณากรอกรหัส:`);
+  if (pw === null) return false; // ผู้ใช้กดยกเลิก
+  if (pw !== DELETE_OT_CAR_PASSWORD){
+    alert('รหัสไม่ถูกต้อง ไม่สามารถลบรายการนี้ได้');
+    return false;
+  }
+  return true;
+}
 function sortedOtEntries(){
   return [...otEntries].sort((a,b) => (a.date||'').localeCompare(b.date||''));
 }
@@ -2707,13 +3107,15 @@ function renderOtTable(){
       <td>${fmtDate(o.date)}</td>
       <td>${otFmtHours(o.hours)}</td>
       <td>${otFmtMoney(otAmount(o.hours))}</td>
+      <td>${renderConfirmButtons('ot', o.id, o.confirmedBy)}</td>
       <td><button type="button" class="icon-btn danger otDelBtn" data-id="${escapeHtml(o.id)}">ลบ</button></td>
     </tr>
-  `).join('') : `<tr><td colspan="4" class="empty" style="padding:14px 10px;">ยังไม่มีรายการโอทีในเดือนนี้</td></tr>`;
+  `).join('') : `<tr><td colspan="5" class="empty" style="padding:14px 10px;">ยังไม่มีรายการโอทีในเดือนนี้</td></tr>`;
   document.getElementById('otMonthTotal').textContent = otFmtMoney(otMonthTotal(otEntries));
   tbody.querySelectorAll('.otDelBtn').forEach(btn => {
     btn.addEventListener('click', async () => {
       const id = btn.dataset.id;
+      if (!confirmDeleteOtCar('รายการโอที')) return;
       otEntries = otEntries.filter(o => String(o.id) !== String(id));
       await saveOtEntries(otCurrentMonth);
       renderOtTable();
@@ -2726,15 +3128,25 @@ async function switchOtMonth(monthKey){
   if (sel) sel.value = otCurrentMonth;
   await loadOtEntries(otCurrentMonth);
 }
+let otCollapsed = true;
+function setOtCollapsed(collapsed){
+  otCollapsed = collapsed;
+  const panel = document.getElementById('otPanel');
+  if (panel) panel.classList.toggle('collapsed', collapsed);
+  const btn = document.getElementById('btnToggleOt');
+  if (btn) btn.textContent = collapsed ? '▸ เปิดบันทึกโอที' : '▾ ซ่อนบันทึกโอที';
+}
 function initOtPanel(){
   const isFcr = !!(currentUser && (currentUser.role === 'fcr' || currentUser.role === 'sup'));
   const panel = document.getElementById('otPanel');
   if (panel) panel.classList.toggle('hidden', !isFcr);
   if (!isFcr) return;
+  setOtCollapsed(true); // เริ่มต้นให้ซ่อนไว้เสมอ ผู้ใช้ต้องกดเปิดเองเมื่อจะใช้งาน
   const dateInput = document.getElementById('otDate');
   if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0,10);
   switchOtMonth(currentMonthKey());
 }
+document.getElementById('btnToggleOt').addEventListener('click', () => setOtCollapsed(!otCollapsed));
 document.getElementById('otMonthSelect').addEventListener('change', (e) => {
   switchOtMonth(e.target.value);
 });
@@ -2747,10 +3159,160 @@ document.getElementById('btnAddOt').addEventListener('click', async () => {
   if (mk !== otCurrentMonth){
     await switchOtMonth(mk);
   }
-  otEntries.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2,7), date: dateVal, hours: hoursVal });
+  otEntries.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2,7), date: dateVal, hours: hoursVal, confirmedBy: [] });
   await saveOtEntries(otCurrentMonth);
   document.getElementById('otHours').value = '';
   renderOtTable();
+});
+
+/* ============ ส่งรถ (CAR DISPATCH) TRACKING ============ */
+// FCR กรอกเลขที่สัญญา + ชื่อลูกค้า แล้วเลือกว่าส่งรถ "ในเวลางาน" หรือ "นอกเวลางาน"
+// เมื่อกดบันทึก ระบบจะขึ้นสถานะ "ส่งสำเร็จ" ให้อัตโนมัติ และคำนวณค่าตอบแทน (ในเวลางาน 50 บาท / นอกเวลางาน 100 บาท)
+const CAR_SEND_RATE_IN = 50;   // บาทต่อครั้งที่ส่งรถในเวลางาน
+const CAR_SEND_RATE_OUT = 100; // บาทต่อครั้งที่ส่งรถนอกเวลางาน
+let carEntries = [];
+let carCurrentMonth = currentMonthKey();
+let selectedCarTimeType = null;
+let selectedCarJobType = null;
+
+function carStorageKey(monthKey){ return `car-send-entries:${monthKey}`; }
+function carSendAmount(timeType){ return timeType === 'นอกเวลางาน' ? CAR_SEND_RATE_OUT : CAR_SEND_RATE_IN; }
+
+async function loadCarEntries(monthKey){
+  try{
+    const res = await window.storage.get(carStorageKey(monthKey), true);
+    carEntries = (res && res.value) ? JSON.parse(res.value) : [];
+  }catch(e){ carEntries = []; }
+  renderCarTable();
+}
+async function saveCarEntries(monthKey){
+  try{ await window.storage.set(carStorageKey(monthKey), JSON.stringify(carEntries), true); }catch(e){ /* non-fatal */ }
+}
+function sortedCarEntries(){
+  return [...carEntries].sort((a,b) => (a.at||'').localeCompare(b.at||''));
+}
+function carMonthTotal(entries){
+  return entries.reduce((sum, c) => sum + carSendAmount(c.timeType), 0);
+}
+function renderCarTable(){
+  const tbody = document.getElementById('carTableBody');
+  if (!tbody) return;
+  const sorted = sortedCarEntries();
+  tbody.innerHTML = sorted.length ? sorted.map(c => `
+    <tr data-id="${escapeHtml(c.id)}">
+      <td>${fmtDateTime(c.at)}</td>
+      <td>${escapeHtml(c.contract)}</td>
+      <td>${escapeHtml(c.customer || 'ไม่ระบุ')}</td>
+      <td>${escapeHtml(c.jobType || 'ไม่ระบุ')}</td>
+      <td>${escapeHtml(c.timeType)}</td>
+      <td><span class="mark-badge received">✓ ${escapeHtml(c.status || 'ส่งสำเร็จ')}</span></td>
+      <td style="text-align:right;">${otFmtMoney(carSendAmount(c.timeType))}</td>
+      <td>${renderConfirmButtons('car', c.id, c.confirmedBy)}</td>
+      <td><button type="button" class="icon-btn danger carDelBtn" data-id="${escapeHtml(c.id)}">ลบ</button></td>
+    </tr>
+  `).join('') : `<tr><td colspan="9" class="empty" style="padding:14px 10px;">ยังไม่มีรายการส่งรถในเดือนนี้</td></tr>`;
+  const countEl = document.getElementById('carMonthCount');
+  if (countEl) countEl.textContent = carEntries.length;
+  const totalEl = document.getElementById('carMonthTotal');
+  if (totalEl) totalEl.textContent = otFmtMoney(carMonthTotal(carEntries));
+  tbody.querySelectorAll('.carDelBtn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.id;
+      if (!confirmDeleteOtCar('รายการส่งรถ')) return;
+      carEntries = carEntries.filter(c => String(c.id) !== String(id));
+      await saveCarEntries(carCurrentMonth);
+      renderCarTable();
+    });
+  });
+}
+async function switchCarMonth(monthKey){
+  carCurrentMonth = monthKey || currentMonthKey();
+  const sel = document.getElementById('carMonthSelect');
+  if (sel) sel.value = carCurrentMonth;
+  await loadCarEntries(carCurrentMonth);
+}
+function resetCarTimeSelector(){
+  selectedCarTimeType = null;
+  document.querySelectorAll('#carTimeSelector .type-btn').forEach(b => b.classList.remove('active'));
+}
+function resetCarJobTypeSelector(){
+  selectedCarJobType = null;
+  document.querySelectorAll('#carJobTypeSelector .type-btn').forEach(b => b.classList.remove('active'));
+}
+let carCollapsed = true;
+function setCarCollapsed(collapsed){
+  carCollapsed = collapsed;
+  const panel = document.getElementById('carPanel');
+  if (panel) panel.classList.toggle('collapsed', collapsed);
+  const btn = document.getElementById('btnToggleCar');
+  if (btn) btn.textContent = collapsed ? '▸ เปิดบันทึกส่งรถ' : '▾ ซ่อนบันทึกส่งรถ';
+}
+function initCarPanel(){
+  const isFcr = !!(currentUser && (currentUser.role === 'fcr' || currentUser.role === 'sup'));
+  const panel = document.getElementById('carPanel');
+  if (panel) panel.classList.toggle('hidden', !isFcr);
+  if (!isFcr) return;
+  setCarCollapsed(true); // เริ่มต้นให้ซ่อนไว้เสมอ ผู้ใช้ต้องกดเปิดเองเมื่อจะใช้งาน
+  const dateInput = document.getElementById('carDate');
+  if (dateInput && !dateInput.value) dateInput.value = new Date().toISOString().slice(0,10);
+  resetCarTimeSelector();
+  resetCarJobTypeSelector();
+  switchCarMonth(currentMonthKey());
+}
+document.getElementById('btnToggleCar').addEventListener('click', () => setCarCollapsed(!carCollapsed));
+document.getElementById('carMonthSelect').addEventListener('change', (e) => {
+  switchCarMonth(e.target.value);
+});
+document.querySelectorAll('#carTimeSelector .type-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedCarTimeType = btn.dataset.value;
+    document.querySelectorAll('#carTimeSelector .type-btn').forEach(b => b.classList.toggle('active', b === btn));
+  });
+});
+document.querySelectorAll('#carJobTypeSelector .type-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    selectedCarJobType = btn.dataset.value;
+    document.querySelectorAll('#carJobTypeSelector .type-btn').forEach(b => b.classList.toggle('active', b === btn));
+  });
+});
+document.getElementById('btnAddCar').addEventListener('click', async () => {
+  const contractVal = document.getElementById('fCarContract').value.trim();
+  const customerVal = document.getElementById('fCarCustomer').value.trim();
+  const dateVal = document.getElementById('carDate').value;
+  if (!dateVal){ alert('กรุณาเลือกวันที่ส่งรถ'); return; }
+  if (!contractVal){ alert('กรุณากรอกเลขที่สัญญา'); return; }
+  if (!customerVal){ alert('กรุณากรอกชื่อลูกค้า'); return; }
+  if (!selectedCarJobType){ alert('กรุณาเลือกประเภทงาน'); return; }
+  if (!selectedCarTimeType){ alert('กรุณาเลือกว่าส่งรถ "ในเวลางาน" หรือ "นอกเวลางาน"'); return; }
+  const mk = getMonthKey(dateVal);
+  if (mk !== carCurrentMonth){
+    await switchCarMonth(mk);
+  }
+  const nowIso = new Date().toISOString();
+  const atIso = (dateVal === todayStr()) ? nowIso : (dateVal + 'T' + nowIso.slice(11));
+  carEntries.push({
+    id: Date.now() + '-' + Math.random().toString(36).slice(2,7),
+    at: atIso,
+    contract: contractVal,
+    customer: customerVal,
+    jobType: selectedCarJobType,
+    timeType: selectedCarTimeType,
+    status: 'ส่งสำเร็จ',
+    by: currentUser ? currentUser.id : '',
+    confirmedBy: []
+  });
+  await saveCarEntries(carCurrentMonth);
+  document.getElementById('fCarContract').value = '';
+  document.getElementById('fCarCustomer').value = '';
+  resetCarTimeSelector();
+  resetCarJobTypeSelector();
+  renderCarTable();
+  const statusEl = document.getElementById('carSaveStatus');
+  if (statusEl){
+    statusEl.classList.remove('hidden');
+    clearTimeout(window.__carStatusTimer);
+    window.__carStatusTimer = setTimeout(() => statusEl.classList.add('hidden'), 3500);
+  }
 });
 
 /* ============ MONTHLY CASE-MARK + OT SUMMARY (PDF via print) ============ */
@@ -2783,6 +3345,55 @@ function buildOtSummaryHtml(entries, showMoney){
     <tfoot><tr><td colspan="${showMoney ? 3 : 2}" style="text-align:right;font-weight:700;">${showMoney ? 'รวมยอดเงินโอทีทั้งเดือน' : 'รวมจำนวนรายการโอที ' + sorted.length + ' รายการ · รวมชั่วโมงโอที'}</td><td style="text-align:right;font-weight:700;">${showMoney ? otFmtMoney(total) + ' บาท' : otFmtHours(totalHours) + ' ชม.'}</td></tr></tfoot>
   </table>
   ` : `<div class="empty">ไม่มีรายการโอทีในเดือนนี้</div>`}
+  `;
+}
+// สรุปรายการ "ส่งรถ" ของเดือนนั้น — showMoney=true (Sup FCR) เห็นยอดเงิน, false (FCR) เห็นเฉพาะจำนวนครั้ง
+function buildCarSendSummaryHtml(entries, showMoney){
+  const sorted = [...entries].sort((a,b) => (a.at||'').localeCompare(b.at||''));
+  const rowsHtml = sorted.map((c,i) => showMoney ? `
+    <tr>
+      <td>${i+1}</td>
+      <td>${fmtDateTime(c.at)}</td>
+      <td>${escapeHtml(c.contract)}</td>
+      <td>${escapeHtml(c.customer)}</td>
+      <td>${escapeHtml(c.jobType || 'ไม่ระบุ')}</td>
+      <td>${escapeHtml(c.timeType)}</td>
+      <td>${escapeHtml(c.status || 'ส่งสำเร็จ')}</td>
+      <td style="text-align:right;">${otFmtMoney(carSendAmount(c.timeType))}</td>
+    </tr>
+  ` : `
+    <tr>
+      <td>${i+1}</td>
+      <td>${fmtDateTime(c.at)}</td>
+      <td>${escapeHtml(c.contract)}</td>
+      <td>${escapeHtml(c.customer)}</td>
+      <td>${escapeHtml(c.jobType || 'ไม่ระบุ')}</td>
+      <td>${escapeHtml(c.timeType)}</td>
+      <td>${escapeHtml(c.status || 'ส่งสำเร็จ')}</td>
+    </tr>
+  `).join('');
+  const inCount = sorted.filter(c => c.timeType === 'ในเวลางาน').length;
+  const outCount = sorted.filter(c => c.timeType === 'นอกเวลางาน').length;
+  const total = carMonthTotal(sorted);
+  return `
+  <h2 style="font-size:15px;margin:26px 0 4px;">สรุปการส่งรถ${showMoney ? ` — อัตรา ในเวลางาน ${otFmtMoney(CAR_SEND_RATE_IN)} บาท/ครั้ง · นอกเวลางาน ${otFmtMoney(CAR_SEND_RATE_OUT)} บาท/ครั้ง` : ''}</h2>
+  ${sorted.length ? `
+  <table>
+    <thead><tr><th>#</th><th>วันที่/เวลาบันทึก</th><th>เลขที่สัญญา</th><th>ชื่อลูกค้า</th><th>ประเภทงาน</th><th>ช่วงเวลา</th><th>สถานะ</th>${showMoney ? '<th style="text-align:right;">ยอดเงิน (บาท)</th>' : ''}</tr></thead>
+    <tbody>${rowsHtml}</tbody>
+    <tfoot>
+      ${showMoney ? `
+      <tr><td colspan="7" style="text-align:right;">ในเวลางาน ${inCount} ครั้ง × ${otFmtMoney(CAR_SEND_RATE_IN)} บาท</td><td style="text-align:right;">${otFmtMoney(inCount * CAR_SEND_RATE_IN)}</td></tr>
+      <tr><td colspan="7" style="text-align:right;">นอกเวลางาน ${outCount} ครั้ง × ${otFmtMoney(CAR_SEND_RATE_OUT)} บาท</td><td style="text-align:right;">${otFmtMoney(outCount * CAR_SEND_RATE_OUT)}</td></tr>
+      <tr><td colspan="7" style="text-align:right;font-weight:700;">รวมยอดเงินค่าส่งรถทั้งเดือน</td><td style="text-align:right;font-weight:700;">${otFmtMoney(total)}</td></tr>
+      ` : `
+      <tr><td colspan="6" style="text-align:right;">จำนวนครั้งที่ส่งรถในเวลางาน</td><td style="text-align:right;font-weight:700;">${inCount} ครั้ง</td></tr>
+      <tr><td colspan="6" style="text-align:right;">จำนวนครั้งที่ส่งรถนอกเวลางาน</td><td style="text-align:right;font-weight:700;">${outCount} ครั้ง</td></tr>
+      <tr><td colspan="6" style="text-align:right;font-weight:700;">รวมจำนวนครั้งส่งรถทั้งหมด</td><td style="text-align:right;font-weight:700;">${sorted.length} ครั้ง</td></tr>
+      `}
+    </tfoot>
+  </table>
+  ` : `<div class="empty">ไม่มีรายการส่งรถในเดือนนี้</div>`}
   `;
 }
 // สรุปยอดเงินรายวัน (ค่าเคส + โอที) — แสดงเฉพาะ Sup FCR เท่านั้น
@@ -2832,7 +3443,7 @@ function buildDailyMoneyHtml(rows, otEntries){
   `;
 }
 // viewerRole: 'sup' => เห็นยอดเงินทั้งหมด (รวมยอดรายวัน) · 'fcr' => เห็นเฉพาะจำนวนเคส/จำนวนโอที ไม่เห็นยอดเงินเลย
-function buildSummaryHtml(monthKey, rows, otMonthEntries, viewerRole){
+function buildSummaryHtml(monthKey, rows, otMonthEntries, carMonthEntries, viewerRole, personLabel){
   const showMoney = viewerRole === 'sup';
   const rowsHtml = rows.map((r,i) => showMoney ? `
     <tr>
@@ -2860,7 +3471,11 @@ function buildSummaryHtml(monthKey, rows, otMonthEntries, viewerRole){
   const otEntriesForMonth = otMonthEntries || [];
   const otTotal = otMonthTotal(otEntriesForMonth);
   const otTotalHours = otEntriesForMonth.reduce((s,o) => s + (Number(o.hours) || 0), 0);
-  const grandTotal = caseMoneyTotal + otTotal;
+  const carEntriesForMonth = carMonthEntries || [];
+  const carTotal = carMonthTotal(carEntriesForMonth);
+  const carInCount = carEntriesForMonth.filter(c => c.timeType === 'ในเวลางาน').length;
+  const carOutCount = carEntriesForMonth.filter(c => c.timeType === 'นอกเวลางาน').length;
+  const grandTotal = caseMoneyTotal + otTotal + carTotal;
   const colCount = showMoney ? 6 : 5;
 
   const tableSection = rows.length ? `
@@ -2883,29 +3498,34 @@ function buildSummaryHtml(monthKey, rows, otMonthEntries, viewerRole){
 
   const grandSummary = showMoney ? `
   <div class="grand-summary">
-    <h2>สรุปยอดรวมประจำเดือน ${monthKeyLabelTh(monthKey)}</h2>
+    <h2>สรุปยอดรวมประจำเดือน ${monthKeyLabelTh(monthKey)}${personLabel ? ` (${personLabel})` : ''}</h2>
     <div class="line"><span>รับสำเร็จ (${receivedCount} เคส × ${otFmtMoney(CASE_RECEIVED_RATE)} บาท)</span><span>${otFmtMoney(receivedCount * CASE_RECEIVED_RATE)} บาท</span></div>
     <div class="line"><span>ล็อคสำเร็จ (${lockedCount} เคส × ${otFmtMoney(CASE_LOCKED_RATE)} บาท)</span><span>${otFmtMoney(lockedCount * CASE_LOCKED_RATE)} บาท</span></div>
     <div class="line total"><span>รวมยอดเงินค่าเคส (รับสำเร็จ + ล็อคสำเร็จ)</span><span>${otFmtMoney(caseMoneyTotal)} บาท</span></div>
     <div class="line"><span>จำนวนชั่วโมงโอทีสะสม</span><span>${otFmtHours(otTotalHours)} ชั่วโมง</span></div>
     <div class="line total"><span>ยอดเงินโอทีที่ได้รับทั้งเดือน</span><span>${otFmtMoney(otTotal)} บาท</span></div>
-    <div class="line grand"><span>ยอดเงินรวมทั้งหมด (ค่าเคส + โอที)</span><span>${otFmtMoney(grandTotal)} บาท</span></div>
+    <div class="line"><span>ส่งรถในเวลางาน (${carInCount} ครั้ง × ${otFmtMoney(CAR_SEND_RATE_IN)} บาท)</span><span>${otFmtMoney(carInCount * CAR_SEND_RATE_IN)} บาท</span></div>
+    <div class="line"><span>ส่งรถนอกเวลางาน (${carOutCount} ครั้ง × ${otFmtMoney(CAR_SEND_RATE_OUT)} บาท)</span><span>${otFmtMoney(carOutCount * CAR_SEND_RATE_OUT)} บาท</span></div>
+    <div class="line total"><span>ยอดเงินค่าส่งรถทั้งเดือน</span><span>${otFmtMoney(carTotal)} บาท</span></div>
+    <div class="line grand"><span>ยอดเงินรวมทั้งหมด (ค่าเคส + โอที + ส่งรถ)</span><span>${otFmtMoney(grandTotal)} บาท</span></div>
   </div>
   ` : `
   <div class="grand-summary">
-    <h2>สรุปจำนวนรวมประจำเดือน ${monthKeyLabelTh(monthKey)}</h2>
+    <h2>สรุปจำนวนรวมประจำเดือน ${monthKeyLabelTh(monthKey)}${personLabel ? ` (${personLabel})` : ''}</h2>
     <div class="line"><span>เคส "รับสำเร็จ"</span><span>${receivedCount} เคส</span></div>
     <div class="line"><span>เคส "ล็อคสำเร็จ"</span><span>${lockedCount} เคส</span></div>
     <div class="line total"><span>รวมจำนวนเคสทั้งหมด</span><span>${receivedCount + lockedCount} เคส</span></div>
     <div class="line"><span>จำนวนรายการโอที</span><span>${otEntriesForMonth.length} รายการ</span></div>
     <div class="line total"><span>รวมจำนวนชั่วโมงโอที</span><span>${otFmtHours(otTotalHours)} ชั่วโมง</span></div>
+    <div class="line"><span>ส่งรถในเวลางาน / นอกเวลางาน</span><span>${carInCount} / ${carOutCount} ครั้ง</span></div>
+    <div class="line total"><span>รวมจำนวนครั้งส่งรถทั้งหมด</span><span>${carEntriesForMonth.length} ครั้ง</span></div>
   </div>
-  <div class="note">* รายงานฉบับนี้สำหรับ FCR แสดงเฉพาะจำนวนเคสและจำนวนชั่วโมงโอที ไม่แสดงยอดเงิน</div>
+  <div class="note">* รายงานฉบับนี้สำหรับ FCR แสดงเฉพาะจำนวนเคส/โอที/ส่งรถ ไม่แสดงยอดเงิน</div>
   `;
 
   return `
   <!DOCTYPE html><html lang="th"><head><meta charset="UTF-8">
-  <title>สรุปเคส FCR connect - ${monthKeyLabelTh(monthKey)}</title>
+  <title>สรุปเคส FCR connect - ${monthKeyLabelTh(monthKey)}${personLabel ? ' - ' + personLabel : ''}</title>
   <style>
     body{font-family:'Sarabun','Tahoma',sans-serif;padding:24px;color:#111;}
     h1{font-size:18px;margin-bottom:4px;}
@@ -2932,25 +3552,93 @@ function buildSummaryHtml(monthKey, rows, otMonthEntries, viewerRole){
     <button type="button" class="btn-close" onclick="window.close()">ปิดหน้าต่างนี้</button>
     <span class="hint">นี่คือตัวอย่างก่อนพิมพ์ (Preview) — ตรวจสอบข้อมูลแล้วกด "พิมพ์ / บันทึกเป็น PDF" เพื่อบันทึกไฟล์จริง</span>
   </div>
-  <h1>สรุปเคสที่ ${showMoney ? '' : 'FCR '}ทำเครื่องหมายว่า "รับสำเร็จ" / "ล็อคสำเร็จ"${showMoney ? '' : ' และจำนวนโอที'}</h1>
-  <div class="sub">ประจำเดือน ${monthKeyLabelTh(monthKey)} · สร้างเมื่อ ${fmtDateTime(new Date().toISOString())} · มุมมอง: ${showMoney ? 'Sup FCR (เห็นข้อมูลทั้งหมดรวมยอดเงิน)' : 'FCR (เห็นเฉพาะจำนวนเคสและจำนวนโอที)'}${showMoney ? ` · อัตราค่าเคส: รับสำเร็จ ${otFmtMoney(CASE_RECEIVED_RATE)} บาท/เคส · ล็อคสำเร็จ ${otFmtMoney(CASE_LOCKED_RATE)} บาท/เคส` : ''}</div>
+  <h1>สรุปเคสที่ ${showMoney ? '' : 'FCR '}ทำเครื่องหมายว่า "รับสำเร็จ" / "ล็อคสำเร็จ"${showMoney ? '' : ' และจำนวนโอที/ส่งรถ'}${personLabel ? ` — เฉพาะรายการที่ ${personLabel} คอนเฟิร์ม` : ''}</h1>
+  <div class="sub">ประจำเดือน ${monthKeyLabelTh(monthKey)} · สร้างเมื่อ ${fmtDateTime(new Date().toISOString())} · มุมมอง: ${showMoney ? 'Sup FCR (เห็นข้อมูลทั้งหมดรวมยอดเงิน)' : 'FCR (เห็นเฉพาะจำนวนเคสและจำนวนโอที/ส่งรถ)'}${showMoney ? ` · อัตราค่าเคส: รับสำเร็จ ${otFmtMoney(CASE_RECEIVED_RATE)} บาท/เคส · ล็อคสำเร็จ ${otFmtMoney(CASE_LOCKED_RATE)} บาท/เคส` : ''}${personLabel ? ` · <b>กรองเฉพาะรายการที่คอนเฟิร์มโดย "${personLabel}"</b> (รายการที่ทั้งสองคนคอนเฟิร์มร่วมกันจะปรากฏในสรุปของทั้งสองคน)` : ''}</div>
   ${tableSection}
 
   ${buildOtSummaryHtml(otEntriesForMonth, showMoney)}
+
+  ${buildCarSendSummaryHtml(carEntriesForMonth, showMoney)}
 
   ${showMoney ? buildDailyMoneyHtml(rows, otEntriesForMonth) : ''}
 
   ${grandSummary}
   </body></html>`;
 }
-async function printMonthlySummary(monthKey, viewerRole){
-  const rows = collectMonthlyMarks(monthKey);
+/* ============ ตัวอย่าง PDF สรุปส่งรถด้วยข้อมูลจำลอง (Mock Data) ============ */
+// ใช้สำหรับดูตัวอย่างรูปแบบ PDF ก่อนมีข้อมูลจริง ไม่ยุ่งกับข้อมูลจริงในระบบ
+function buildCarSendMockPdfHtml(monthKey, mockEntries, showMoney){
+  return `
+  <!DOCTYPE html><html lang="th"><head><meta charset="UTF-8">
+  <title>ตัวอย่าง PDF สรุปการส่งรถ (ข้อมูลตัวอย่าง) - ${monthKeyLabelTh(monthKey)}</title>
+  <style>
+    body{font-family:'Sarabun','Tahoma',sans-serif;padding:24px;color:#111;}
+    h1{font-size:18px;margin-bottom:4px;}
+    .sub{color:#555;font-size:12.5px;margin-bottom:18px;}
+    table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6px;}
+    th,td{border:1px solid #999;padding:6px 8px;text-align:left;}
+    th{background:#eee;}
+    .empty{color:#777;padding:20px 0;}
+    .mock-flag{background:#fff4d6;border:1.5px dashed #c98a00;color:#8a5b00;padding:10px 14px;border-radius:6px;font-size:12.5px;margin-bottom:18px;font-weight:600;}
+    .pdf-toolbar{position:sticky;top:0;background:#fffdf6;padding:10px 0;margin-bottom:16px;border-bottom:2px solid #333;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+    .pdf-toolbar button{padding:8px 16px;border:none;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;}
+    .pdf-toolbar .btn-print{background:#8a5b00;color:#fff;}
+    .pdf-toolbar .btn-close{background:#999;color:#fff;}
+    .pdf-toolbar .hint{color:#555;font-size:12px;}
+    @media print{ body{padding:0;} .pdf-toolbar{display:none !important;} .mock-flag{display:none !important;} }
+  </style></head><body>
+  <div class="pdf-toolbar">
+    <button type="button" class="btn-print" onclick="window.print()">🖨️ พิมพ์ / บันทึกเป็น PDF</button>
+    <button type="button" class="btn-close" onclick="window.close()">ปิดหน้าต่างนี้</button>
+    <span class="hint">นี่คือตัวอย่างรูปแบบ PDF โดยใช้ข้อมูลจำลอง (Mock Data) เพื่อดูตัวอย่างก่อนมีข้อมูลจริง</span>
+  </div>
+  <div class="mock-flag">⚠️ นี่คือ "ข้อมูลตัวอย่าง" (Mock Data) สำหรับดูรูปแบบรายงานเท่านั้น ไม่ใช่ข้อมูลจริงจากระบบ</div>
+  <h1>ตัวอย่างสรุปการส่งรถประจำเดือน</h1>
+  <div class="sub">ประจำเดือน ${monthKeyLabelTh(monthKey)} · สร้างเมื่อ ${fmtDateTime(new Date().toISOString())} · มุมมอง: ${showMoney ? 'Sup FCR (เห็นยอดเงิน)' : 'FCR (เห็นเฉพาะจำนวน)'}</div>
+  ${buildCarSendSummaryHtml(mockEntries, showMoney)}
+  </body></html>`;
+}
+function previewCarSendMockPdf(){
+  const monthKey = currentMonthKey();
+  const y = monthKey.slice(0,4), m = monthKey.slice(5,7);
+  const mockEntries = [
+    { id:'mock1', at:`${y}-${m}-05T09:15:00.000Z`, contract:'CT-2026-101', customer:'บริษัท ตัวอย่าง จำกัด', jobType:'S post', timeType:'ในเวลางาน', status:'ส่งสำเร็จ' },
+    { id:'mock2', at:`${y}-${m}-12T13:40:00.000Z`, contract:'CT-2026-102', customer:'คุณสมชาย ใจดี', jobType:'Summit post', timeType:'นอกเวลางาน', status:'ส่งสำเร็จ' },
+    { id:'mock3', at:`${y}-${m}-20T06:05:00.000Z`, contract:'CT-2026-103', customer:'คุณสมหญิง รักงาน', jobType:'Summit pre', timeType:'ในเวลางาน', status:'ส่งสำเร็จ' },
+    { id:'mock4', at:`${y}-${m}-27T15:50:00.000Z`, contract:'CT-2026-104', customer:'ห้างหุ้นส่วน ทดสอบ', jobType:'S post', timeType:'นอกเวลางาน', status:'ส่งสำเร็จ' }
+  ];
+  const isSup = !!(currentUser && currentUser.role === 'sup');
+  const viewerRole = isSup ? 'sup' : 'fcr';
+  const showMoney = viewerRole === 'sup';
+  const html = buildCarSendMockPdfHtml(monthKey, mockEntries, showMoney);
+  const win = window.open('', '_blank');
+  if (win && win.document){
+    win.document.open();
+    win.document.write(html);
+    win.document.close();
+  } else {
+    alert('เบราว์เซอร์บล็อกป๊อปอัป กรุณาอนุญาตป๊อปอัปสำหรับหน้านี้เพื่อดูตัวอย่าง PDF');
+  }
+}
+document.getElementById('btnCarMockPdf').addEventListener('click', previewCarSendMockPdf);
+
+async function printMonthlySummary(monthKey, viewerRole, person){
+  let rows = collectMonthlyMarks(monthKey);
   let otMonthEntries = [];
   try{
     const res = await window.storage.get(otStorageKey(monthKey), true);
     otMonthEntries = (res && res.value) ? JSON.parse(res.value) : [];
   }catch(e){ otMonthEntries = []; }
-  const html = buildSummaryHtml(monthKey, rows, otMonthEntries, viewerRole);
+  let carMonthEntries = [];
+  try{
+    const res = await window.storage.get(carStorageKey(monthKey), true);
+    carMonthEntries = (res && res.value) ? JSON.parse(res.value) : [];
+  }catch(e){ carMonthEntries = []; }
+  // ถ้าระบุ person (พล/จอน) ให้กรองเฉพาะรายการที่คนนั้นกดคอนเฟิร์มไว้ เพื่อแยกสรุปของแต่ละคน
+  rows = filterByConfirmedPerson(rows, person);
+  otMonthEntries = filterByConfirmedPerson(otMonthEntries, person);
+  carMonthEntries = filterByConfirmedPerson(carMonthEntries, person);
+  const html = buildSummaryHtml(monthKey, rows, otMonthEntries, carMonthEntries, viewerRole, person || '');
   // เปิดแท็บใหม่เพื่อแสดง "ตัวอย่าง PDF" ให้ผู้ใช้ตรวจสอบก่อน แล้วค่อยกดพิมพ์/บันทึกเป็น PDF เอง
   const win = window.open('', '_blank');
   if (win && win.document){
@@ -2979,7 +3667,7 @@ async function printMonthlySummary(monthKey, viewerRole){
       setTimeout(() => { document.body.removeChild(iframe); }, 2000);
     };
   }
-  return rows.length + otMonthEntries.length;
+  return rows.length + otMonthEntries.length + carMonthEntries.length;
 }
 // เตือน FCR/Sup ก่อนถึงวันลบจริง 2 ครั้ง:
 //   ครั้งที่ 1: ตั้งแต่วันที่ 1 ของเดือนใหม่ (เตือนทันทีที่มีข้อมูลเดือนก่อนตกค้าง)
@@ -3165,8 +3853,11 @@ function startApp(){
   document.getElementById('btnToggleStaffPw').style.display = isSup ? 'inline-block' : 'none';
   document.getElementById('staffPwSep').style.display = isSup ? 'inline-block' : 'none';
   document.getElementById('btnMonthlySummary').style.display = isFcr ? 'inline-block' : 'none';
+  document.getElementById('btnMonthlySummaryPol').style.display = isFcr ? 'inline-block' : 'none';
+  document.getElementById('btnMonthlySummaryJon').style.display = isFcr ? 'inline-block' : 'none';
   document.getElementById('monthlySummarySep').style.display = isFcr ? 'inline-block' : 'none';
   initOtPanel();
+  initCarPanel();
   resetForm();
   resetNotifSoundBaseline();
   loadNotifSoundPref();
@@ -3970,15 +4661,15 @@ async function toggleCaseMark(id, markType){
   const key = markType === 'received' ? 'caseReceivedMark' : 'caseLockedMark';
   const otherKey = markType === 'received' ? 'caseLockedMark' : 'caseReceivedMark';
   const job = jobs[idx];
-  if (!job[key] || typeof job[key] !== 'object') job[key] = { done:false, at:null, by:null };
+  if (!job[key] || typeof job[key] !== 'object') job[key] = { done:false, at:null, by:null, confirmedBy:[] };
   const nowDone = !job[key].done;
   job[key] = nowDone
-    ? { done: true, at: new Date().toISOString(), by: currentUser.id }
-    : { done: false, at: null, by: null };
+    ? { done: true, at: new Date().toISOString(), by: currentUser.id, confirmedBy: [] }
+    : { done: false, at: null, by: null, confirmedBy: [] };
 
   // "รับสำเร็จ" กับ "ล็อคสำเร็จ" เลือกได้ทีละอย่าง — เมื่อกดเลือกอย่างใดอย่างหนึ่งให้ยกเลิกอีกอย่างอัตโนมัติ
   if (nowDone){
-    job[otherKey] = { done: false, at: null, by: null };
+    job[otherKey] = { done: false, at: null, by: null, confirmedBy: [] };
   }
 
   // เมื่อกด "รับสำเร็จ" หรือ "ล็อคสำเร็จ" ให้ปรับสถานะงานเป็น "ลงพื้นที่แล้ว" อัตโนมัติ
@@ -4266,10 +4957,12 @@ function renderProvinceBoard(baseJobs){
   });
 }
 
+const JOB_TYPE_LOGO_SLEASING = 'data:image/png;base64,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';
+const JOB_TYPE_LOGO_SUMMIT = 'data:image/png;base64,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';
 function jobTypeVisual(key){
-  if (key === 'S post') return { icon: '📮', cls: 'tc-sp' };
-  if (key === 'Summit post') return { icon: '🏔️', cls: 'tc-smp' };
-  if (key === 'Summit pre') return { icon: '⛰️', cls: 'tc-smpre' };
+  if (key === 'S post') return { icon: `<img src="${JOB_TYPE_LOGO_SLEASING}" alt="S Leasing">`, cls: 'tc-sp' };
+  if (key === 'Summit post') return { icon: `<img src="${JOB_TYPE_LOGO_SUMMIT}" alt="Summit Capital">`, cls: 'tc-smp' };
+  if (key === 'Summit pre') return { icon: `<img src="${JOB_TYPE_LOGO_SUMMIT}" alt="Summit Capital">`, cls: 'tc-smpre' };
   return { icon: '📄', cls: 'tc-none' };
 }
 
@@ -4431,10 +5124,11 @@ function renderFcrBoard(){
   } else {
     cardGrid.innerHTML = cardsToRender.map(j => {
       const typeClass = j.jobType === 'S post' ? 'sp' : j.jobType === 'Summit post' ? 'smp' : j.jobType === 'Summit pre' ? 'smpre' : 'none';
+      const typeCardClass = jobTypeVisual(j.jobType).cls;
       const isHidden = fcrBoardHiddenIds.has(j.id);
       const isDup = !!(j.duplicateInfo && j.duplicateInfo.flagged);
       return `
-      <div class="fcr-job-card${isHidden ? ' is-hidden-card' : ''}${isDup ? ' is-duplicate-card' : ''}" data-id="${j.id}">
+      <div class="fcr-job-card ${typeCardClass}${isHidden ? ' is-hidden-card' : ''}${isDup ? ' is-duplicate-card' : ''}" data-id="${j.id}">
         <button type="button" class="fcr-unpin-btn" data-id="${j.id}" title="เอาออกจากการ์ด (ไม่เปลี่ยนสถานะงาน)">✕</button>
         ${isHidden
           ? `<button type="button" class="fcr-hide-btn" data-id="${j.id}" data-action="unhide" title="เลิกซ่อน แสดงการ์ดนี้ตามปกติ">↩</button>`
@@ -4967,12 +5661,19 @@ document.getElementById('fMapLinkInput').addEventListener('keydown', e => {
   }
 });
 
-document.getElementById('btnMonthlySummary').addEventListener('click', async () => {
+async function runMonthlySummaryPrint(person, personLabel){
   const prevKey = getPrevMonthKey();
   const viewerRole = (currentUser && currentUser.role === 'sup') ? 'sup' : 'fcr';
-  const count = await printMonthlySummary(prevKey, viewerRole);
-  showBackupNotice(count ? `เปิดตัวอย่างสรุปเดือน ${monthKeyLabelTh(prevKey)} แล้ว (รวมเคส + โอที ${count} รายการ) — ตรวจสอบข้อมูลแล้วกด "พิมพ์ / บันทึกเป็น PDF" ในแท็บที่เปิดขึ้น` : `ยังไม่มีเคสหรือโอทีที่บันทึกไว้ในเดือน ${monthKeyLabelTh(prevKey)}`, count ? 'ok' : 'err');
-});
+  const count = await printMonthlySummary(prevKey, viewerRole, person);
+  const scopeLabel = personLabel ? `เฉพาะรายการที่ "${personLabel}" คอนเฟิร์ม` : 'รวมทุกคน';
+  showBackupNotice(count
+    ? `เปิดตัวอย่างสรุปเดือน ${monthKeyLabelTh(prevKey)} แล้ว (${scopeLabel} · รวมเคส + โอที + ส่งรถ ${count} รายการ) — ตรวจสอบข้อมูลแล้วกด "พิมพ์ / บันทึกเป็น PDF" ในแท็บที่เปิดขึ้น`
+    : `ยังไม่มีรายการที่ตรงกับเงื่อนไขนี้ในเดือน ${monthKeyLabelTh(prevKey)}${personLabel ? ` (${scopeLabel})` : ''}`,
+    count ? 'ok' : 'err');
+}
+document.getElementById('btnMonthlySummary').addEventListener('click', () => runMonthlySummaryPrint(null, ''));
+document.getElementById('btnMonthlySummaryPol').addEventListener('click', () => runMonthlySummaryPrint('พล', 'พล'));
+document.getElementById('btnMonthlySummaryJon').addEventListener('click', () => runMonthlySummaryPrint('จอน', 'จอน'));
 
 document.querySelectorAll('#caseTypeSelector .type-btn').forEach(btn => {
   btn.addEventListener('click', () => {
